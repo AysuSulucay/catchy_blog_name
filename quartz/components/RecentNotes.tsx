@@ -13,6 +13,7 @@ interface Options {
   limit: number
   linkToMore: SimpleSlug | false
   showTags: boolean
+  linkTitles: boolean
   filter: (f: QuartzPluginData) => boolean
   sort: (f1: QuartzPluginData, f2: QuartzPluginData) => number
 }
@@ -21,6 +22,7 @@ const defaultOptions = (cfg: GlobalConfiguration): Options => ({
   limit: 3,
   linkToMore: false,
   showTags: true,
+  linkTitles: true,
   filter: () => true,
   sort: byDateAndAlphabetical(cfg),
 })
@@ -48,9 +50,13 @@ export default ((userOpts?: Partial<Options>) => {
                 <div class="section">
                   <div class="desc">
                     <h3>
-                      <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">
-                        {title}
-                      </a>
+                      {opts.linkTitles ? (
+                        <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
                     </h3>
                   </div>
                   {page.dates && (
