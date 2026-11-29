@@ -138,6 +138,12 @@ button.desktop-explorer {
     }
   }
 
+  .file-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
   .folder-outer {
     visibility: collapse;
     display: grid;

@@ -92,6 +92,17 @@ function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElemen
     a.classList.add("active")
   }
 
+  if (node.data?.date) {
+    const d = document.createElement("span")
+    d.className = "file-date"
+    d.textContent = new Date(node.data.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+    })
+    a.after(d)
+  }
+
   return li
 }
 

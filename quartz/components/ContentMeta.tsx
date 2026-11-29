@@ -1,4 +1,4 @@
-import { Date, getDate } from "./Date"
+import { Date } from "./Date"
 import { QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import readingTime from "reading-time"
 import { classNames } from "../util/lang"
@@ -15,8 +15,8 @@ interface ContentMetaOptions {
 }
 
 const defaultOptions: ContentMetaOptions = {
-  showReadingTime: true,
-  showComma: true,
+  showReadingTime: false,
+  showComma: false,
 }
 
 export default ((opts?: Partial<ContentMetaOptions>) => {
@@ -29,8 +29,20 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
     if (text) {
       const segments: (string | JSX.Element)[] = []
 
-      if (fileData.dates) {
-        segments.push(<Date date={getDate(cfg, fileData)!} locale={cfg.locale} />)
+      const { modified, created } = fileData.dates ?? {}
+      if (modified) {
+        segments.push(
+          <span>
+            Last updated <Date date={modified} locale={cfg.locale} />
+          </span>,
+        )
+      }
+      if (created) {
+        segments.push(
+          <span>
+            Created <Date date={created} locale={cfg.locale} />
+          </span>,
+        )
       }
 
       // Display reading time if enabled

@@ -2,6 +2,10 @@
   margin-top: 0;
   color: var(--darkgray);
 
+  > *:not(:last-child)::after {
+    content: " · ";
+  }
+
   &[show-comma="true"] {
     > *:not(:last-child) {
       margin-right: 8px;
